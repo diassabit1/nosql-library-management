@@ -1,0 +1,16 @@
+digraph G { graph [bgcolor="white", rankdir=TB, splines=polyline, nodesep=.28, ranksep=.7, pad=.18]; node [shape=plain, fontname="DejaVu Sans", fontsize=13]; edge [fontname="DejaVu Sans", fontsize=10, color="#456980", fontcolor="#263f52", arrowsize=.65];
+authors [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Author</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">name</TD></TR></TABLE>>];
+books [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Book</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">ISBN, title, category,<BR ALIGN="LEFT"/>publishedYear</TD></TR></TABLE>>];
+copies [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Copy</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">barcode, shelf, status</TD></TR></TABLE>>];
+members [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Member</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">name, email, joinedAt, status</TD></TR></TABLE>>];
+loans [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Loan</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">borrowedAt, dueAt,<BR ALIGN="LEFT"/>returnedAt, status</TD></TR></TABLE>>];
+reservations [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>Reservation</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">reservedAt, expiresAt, status</TD></TR></TABLE>>];
+{rank=same; authors; books; members;}
+{rank=same; copies; reservations;}
+authors -> books [dir=both, arrowtail=none, arrowhead=none, label=" M:N\n1-5 authors/book "];
+books -> copies [label=" 1:N\n1-5 copies "];
+books -> reservations [label=" 1:N\n0-5/year "];
+members -> reservations [label=" 1:N\n0-8/year "];
+members -> loans [label=" 1:N\n0-20/year "];
+copies -> loans [label=" 1:N\n0-10/year "];
+}
