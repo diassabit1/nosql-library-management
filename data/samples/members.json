@@ -1,0 +1,11 @@
+{
+  "_id": {
+    "$oid": "676000000000000000000003"
+  },
+  "name": "Arman Sadykov",
+  "email": "arman.sadykov@example.org",
+  "joinedAt": {
+    "$date": "2026-09-05T00:00:00Z"
+  },
+  "status": "active"
+}

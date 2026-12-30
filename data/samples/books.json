@@ -1,0 +1,15 @@
+{
+  "_id": {
+    "$oid": "676000000000000000000001"
+  },
+  "isbn": "9786010001237",
+  "title": "Practical Python Foundations",
+  "authors": [
+    {
+      "name": "Amina Karimova"
+    }
+  ],
+  "category": "Programming",
+  "publishedYear": 2024,
+  "availableCopies": 1
+}
