@@ -2,7 +2,9 @@
 
 Topic 14 | Advanced Databases (NoSQL) | SE-2526
 
-Team: Dias Sabit and Bakdaulet Begaliyev
+Team: Dias Sabit, Bakdaulet Begaliyev, Adilzhan Kuandykov
+
+Repository: https://github.com/diassabit1/nosql-library-management
 
 This repository contains the design for a small university library. MongoDB database creation, validators and data generation are planned for the Midterm.
 
@@ -11,7 +13,7 @@ This repository contains the design for a small university library. MongoDB data
 - `docs/a3/ERD.png`: conceptual entity relationship diagram.
 - `docs/a3/CRD.png`: collection relationship diagram.
 - `docs/a3/ERD.dot` and `docs/a3/CRD.dot`: editable Graphviz diagram source files.
-- `docs/a3/A3_Bakdaulet_Dias_SE-2526.pdf`: report.
+- `docs/a3/A3_Bakdaulet_Adilzhan_Dias_SE-2526.pdf`: report.
 - `data/samples/`: one MongoDB Extended JSON example per collection.
 - `queries/a3/`: three mongosh query examples matching the report.
 
