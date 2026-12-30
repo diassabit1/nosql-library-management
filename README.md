@@ -28,8 +28,5 @@ dot -Tpng docs/a3/ERD.dot -o docs/a3/ERD.png
 dot -Tpng docs/a3/CRD.dot -o docs/a3/CRD.png
 ```
 
-## Notes before the Midterm
-
-The sample documents show the target structure; they are illustrative, not the complete dataset. The queries are design examples and have not been executed on a database. Create validators and a consistent synthetic dataset in the Midterm. Maintain availableCopies when copy availability changes, and update the copied title when the catalog title changes. Review any instructor feedback before implementing the final database.
 
 
