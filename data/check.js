@@ -51,3 +51,17 @@ for (const hold of db.reservations.find({ status: "fulfilled" })) {
   pickups++
 }
 print("Fulfilled reservations matched to loans:", pickups)
+
+function checkMembership(collection, dateField) {
+  const early = db[collection].aggregate([
+    { $lookup: { from: "members", localField: "memberId", foreignField: "_id", as: "member" } },
+    { $unwind: "$member" },
+    { $match: { $expr: { $lt: ["$" + dateField, "$member.joinedAt"] } } },
+    { $limit: 1 }
+  ]).toArray()
+  if (early.length) throw Error(collection + " before registration: " + early[0]._id)
+}
+
+checkMembership("loans", "borrowedAt")
+checkMembership("reservations", "reservedAt")
+print("All activity starts on or after registration")
