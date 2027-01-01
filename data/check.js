@@ -37,3 +37,17 @@ for (const loan of db.loans.find().sort({ copyId: 1, borrowedAt: 1 })) {
   previous = loan
 }
 print("No overlapping loan periods")
+
+// A pickup can use any physical copy of the reserved title.
+let pickups = 0
+for (const hold of db.reservations.find({ status: "fulfilled" })) {
+  const ids = db.copies.distinct("_id", { "book._id": hold.bookId })
+  const loan = db.loans.findOne({
+    memberId: hold.memberId,
+    copyId: { $in: ids },
+    borrowedAt: { $gte: hold.reservedAt, $lt: hold.expiresAt }
+  })
+  if (!loan) throw Error("Missing pickup for reservation " + hold._id)
+  pickups++
+}
+print("Fulfilled reservations matched to loans:", pickups)
