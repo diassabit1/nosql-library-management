@@ -9,5 +9,7 @@ try {
 } catch (error) {
   if (error.code !== 121) throw error
   print(error.code, error.message)
-  printjson(error.errInfo.details.schemaRulesNotSatisfied[0].propertiesNotSatisfied[0])
+  const field = error.errInfo.details.schemaRulesNotSatisfied[0].propertiesNotSatisfied[0]
+  const rule = field.details[0]
+  print(field.propertyName, rule.operatorName, rule.specifiedAs.maxItems, "received", rule.numberOfItems)
 }
