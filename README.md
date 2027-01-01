@@ -118,3 +118,17 @@ The [final CRD](docs/midterm/CRD.png) retains the Assignment 3 relationships.
 The [use cases](docs/midterm/use_case.png) cover all 11 operations.
 The [sequence](docs/midterm/sequence.png) follows Q04.
 Editable Graphviz and PlantUML sources are alongside the images.
+
+## Midterm responsibilities
+
+Each person leads one part of the database work, one set of checks and two slides.
+The presentation takes 4 minutes 30 seconds, including the live queries.
+
+| Team member | Database work | Checks and documentation | Slides | Time |
+| --- | --- | --- | --- | --- |
+| Dias Sabit | Q08–Q11, Python driver | Schema and demo tests, README and report | 1–2 | 90 s |
+| Adilzhan Kuandykov | Q01–Q04, collection definitions and indexes | Rejected insert, CRD and issue sequence | 3–4 | 90 s |
+| Bakdaulet Begaliyev | Q05–Q07, data generation and import | Seed, references and loan periods, live run of Q01 and Q03 | 5–6 | 90 s |
+
+For the individual defense, everyone should be able to rebuild the database,
+explain any validator and modify a query.
