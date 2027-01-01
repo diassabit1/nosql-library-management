@@ -26,9 +26,14 @@ def register_member(db):
 
 
 if __name__ == "__main__":
-    with MongoClient(os.environ["MONGODB_URI"]) as client:
+    uri = os.getenv("MONGODB_URI")
+    if not uri:
+        raise SystemExit("Export MONGODB_URI as shown in README section 1")
+    with MongoClient(uri, serverSelectionTimeoutMS=5000) as client:
         library = client.get_default_database()
         if library.name != "library_midterm":
-            raise ValueError("Select library_midterm")
+            raise SystemExit("Select library_midterm")
+        if not library.books.find_one() or not library.members.find_one():
+            raise SystemExit("Import the library data before running the demo")
         show_catalog(library)
         register_member(library)
