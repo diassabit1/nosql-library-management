@@ -24,3 +24,4 @@ done
 
 python app/main.py
 mongosh "$MONGODB_URI" --quiet data/check.js
+mongosh "$MONGODB_URI" --quiet tests/check_demo.js
