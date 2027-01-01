@@ -25,3 +25,15 @@ for (const book of db.books.find()) {
 }
 print("Titles, availability and active loans agree")
 for (const name of db.getCollectionNames().sort()) print(name, db[name].countDocuments())
+
+// A new loan must start after the previous one has ended.
+let previous = null
+for (const loan of db.loans.find().sort({ copyId: 1, borrowedAt: 1 })) {
+  if (previous && previous.copyId.equals(loan.copyId)) {
+    if (!previous.returnedAt || previous.returnedAt > loan.borrowedAt) {
+      throw Error("Overlapping loans for " + loan.copyId)
+    }
+  }
+  previous = loan
+}
+print("No overlapping loan periods")
