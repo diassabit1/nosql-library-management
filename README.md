@@ -7,7 +7,7 @@ Dias Sabit, Bakdaulet Begaliyev, Adilzhan Kuandykov
 This university library tracks titles, individual copies, readers, loans and reservations.
 The demo clock is **31 December 2026 UTC** so overdue loans and retention results stay reproducible.
 
-[Assignment 3](docs/a3/) · [PDF report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.pdf) · [Word report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.docx) · [Slides](docs/midterm/Library.pptx) · [Results](docs/midterm/results/)
+[Assignment 3](docs/a3/) · [PDF report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.pdf) · [Word report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.docx) · [Slides](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.pptx) · [Results](docs/midterm/results/)
 
 ## 1. Prepare the environment
 
