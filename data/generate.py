@@ -99,14 +99,28 @@ for book in books:
     book["availableCopies"] = sum(c["book"]["_id"] == book["_id"]
                                   and c["status"] == "available" for c in copies)
 
+# A fulfilled reservation must lead to a loan for the same reader and title.
+book_for_copy = {copy["_id"]: copy["book"]["_id"] for copy in copies}
+pickups = random.sample(loans, 150)
 reservations = []
 for n in range(1, 301):
-    start = today - n * 2 * day
-    status = random.choice(["fulfilled", "fulfilled", "expired", "cancelled"])
+    if pickups:
+        loan = pickups.pop()
+        member_id = loan["memberId"]
+        book_id = book_for_copy[loan["copyId"]]
+        start = loan["borrowedAt"] - random.randint(1, 6) * day
+        status = "fulfilled"
+    else:
+        member_id = random.choice(readers)
+        book_id = random.choice(books[1:])["_id"]
+        start = today - random.randint(8, 600) * day
+        status = random.choice(["expired", "cancelled"])
+        if n > 297:
+            start = today - (300 - n) * day
+            status = "pending"
     reservations.append({
-        "_id": oid(5, n), "bookId": random.choice(books[1:])["_id"],
-        "memberId": random.choice(readers), "reservedAt": start,
-        "expiresAt": start + 7 * day, "status": "pending" if n <= 3 else status
+        "_id": oid(5, n), "bookId": book_id, "memberId": member_id,
+        "reservedAt": start, "expiresAt": start + 7 * day, "status": status
     })
 
 save("books", books)
