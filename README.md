@@ -57,33 +57,43 @@ files to data/. The seed is 14. The original Assignment 3 samples are separate e
 ```bash
 mongosh "$MONGODB_URI" --quiet schema/create_collections.js
 python data/generate.py
+python tests/check_seed.py
 mongoimport --uri "$MONGODB_URI" --collection books --file data/books.json --jsonArray --stopOnError
 mongosh "$MONGODB_URI" --quiet data/load.js
 mongosh "$MONGODB_URI" --quiet data/check.js
 mongosh "$MONGODB_URI" --quiet schema/reject.js
+python tests/check_schema.py
 ```
 
 load.js decodes the other four files with EJSON.parse and uses insertMany.
 Expect 500 books, 1,000 copies, 250 members, 2,000 loans and 300 reservations.
-All five reference checks should return zero missing documents. Check that no loan periods overlap for the same copy. Error 121 in reject.js
-is intentional. The sixth author breaks the five-author limit.
+The generator uses 2012–2024 editions for programming books. Each of the 150
+fulfilled reservations has a matching loan for the same reader and title during
+the seven-day pickup window. The five reference checks should report zero missing
+documents. The date checks exclude overlapping loans and activity before registration.
+
+The sixth author in reject.js intentionally triggers error 121. The schema tests
+expect 121 for validation errors and 11000 for duplicates. They roll back every
+attempt, leaving the demo data unchanged.
 
 ## 4. Run the workload once in order
 
 ```bash
-for file in queries/midterm/q*.js; do
-  echo "$file"
-  mongosh "$MONGODB_URI" --quiet "$file" || break
-done
-python app/main.py
-mongosh "$MONGODB_URI" --quiet data/check.js
+bash tests/run_demo.sh
 ```
 
-Q04 issues LIB-0001 and Q05 returns it. Q09 adds two copies, Q10 removes 32 old
+The script runs each file in numerical order with
+`mongosh "$MONGODB_URI" --quiet "$file"`, runs `python app/main.py`, then calls
+`data/check.js` and `tests/check_demo.js` with mongosh. It stops on unexpected errors.
+
+Q04 issues LIB-0001. The script repeats Q04 to check that a second checkout fails.
+Q05 returns the copy. Q09 adds two copies, Q10 removes 25 old
 expired reservations and Q11 updates the title on four copies. The driver repeats
 Q01 and Q08 with a different email. Final counts are 500 books, 1,002 copies,
-252 members, 2,001 loans and 269 reservations. The write scripts use fixed examples.
-Rebuild for another full run. For a repeatable read-only demo use these two commands.
+252 members, 2,001 loans and 276 reservations. The write scripts use fixed examples.
+Rebuild for another full run. The following two reads can be repeated.
+Run them right after section 3 to match the slides. Q04 and Q05 add a history
+entry for reader 1, so Q03 shows a different first row after the full run.
 
 ```bash
 mongosh "$MONGODB_URI" --quiet queries/midterm/q01_catalog.js
