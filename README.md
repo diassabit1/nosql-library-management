@@ -7,7 +7,7 @@ Dias Sabit, Bakdaulet Begaliyev, Adilzhan Kuandykov
 This university library tracks titles, individual copies, readers, loans and reservations.
 The demo clock is **31 December 2026 UTC** so overdue loans and retention results stay reproducible.
 
-[Assignment 3](docs/a3/) · [Midterm report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.pdf) · [Slides](docs/midterm/Library.pptx) · [Results](docs/midterm/results/)
+[Assignment 3](docs/a3/) · [PDF report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.pdf) · [Word report](docs/midterm/Midterm_Sabit_Begaliyev_Kuandykov_SE-2526.docx) · [Slides](docs/midterm/Library.pptx) · [Results](docs/midterm/results/)
 
 ## 1. Prepare the environment
 
@@ -65,7 +65,7 @@ mongosh "$MONGODB_URI" --quiet schema/reject.js
 
 load.js decodes the other four files with EJSON.parse and uses insertMany.
 Expect 500 books, 1,000 copies, 250 members, 2,000 loans and 300 reservations.
-All five reference checks should return zero missing documents. Error 121 in reject.js
+All five reference checks should return zero missing documents. Check that no loan periods overlap for the same copy. Error 121 in reject.js
 is intentional. The sixth author breaks the five-author limit.
 
 ## 4. Run the workload once in order
