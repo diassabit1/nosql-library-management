@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam dpi 140
+skinparam defaultFontName DejaVu Sans
+skinparam usecaseBackgroundColor #E3F2F4
+skinparam usecaseBorderColor #245775
+actor Reader
+actor Librarian
+rectangle "University library" {
+Reader -- (01 Browse catalog)
+Reader -- (02 Locate copies)
+Reader -- (03 View loans)
+Reader -- (06 Reserve title)
+(04 Issue copy) -- Librarian
+(05 Return copy) -- Librarian
+(07 List overdue loans) -- Librarian
+(08 Register reader) -- Librarian
+(09 Add copies) -- Librarian
+(10 Purge old reservations) -- Librarian
+(11 Correct title) -- Librarian
+}
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam participantBackgroundColor #DDEEF3
+skinparam participantBorderColor #245775
+skinparam sequenceArrowColor #174665
+hide footbox
+actor Librarian
+participant "Issue script" as App
+database MongoDB
+Librarian -> App : Scan LIB-0001 and reader email
+group Transaction
+App -> MongoDB : 1. members.findOne(email, active)
+MongoDB --> App : Member ID
+App -> MongoDB : 2. copies.findOneAndUpdate(available to loaned)
+MongoDB --> App : Copy ID and book ID
+App -> MongoDB : 3. loans.insertOne(active loan, due in 14 days)
+MongoDB --> App : Insert confirmed
+App -> MongoDB : 4. books.updateOne(stock > 0, increment by -1)
+MongoDB --> App : One book matched
+App -> MongoDB : commitTransaction
+MongoDB --> App : Committed
+end
+App --> Librarian : Due 14 January 2027
+note over App, MongoDB
+On failure, abort the transaction and report the error.
+end note
+@enduml

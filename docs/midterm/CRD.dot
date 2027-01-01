@@ -1,0 +1,14 @@
+digraph G { graph [bgcolor="white", rankdir=TB, splines=polyline, nodesep=.28, ranksep=.7, pad=.18]; node [shape=plain, fontname="DejaVu Sans", fontsize=13]; edge [fontname="DejaVu Sans", fontsize=10, color="#456980", fontcolor="#263f52", arrowsize=.65];
+books [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>books</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">_id, isbn, title, category,<BR ALIGN="LEFT"/>publishedYear, availableCopies<BR ALIGN="LEFT"/><B>authors[]</B> <I>(embedded: name)</I></TD></TR></TABLE>>];
+copies [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>copies</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">_id, barcode, shelf, status<BR ALIGN="LEFT"/><B>book</B> <I>(embedded: _id, title)</I></TD></TR></TABLE>>];
+members [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>members</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">_id, name, email, joinedAt, status</TD></TR></TABLE>>];
+loans [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>loans</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">_id, copyId, memberId,<BR ALIGN="LEFT"/>borrowedAt, dueAt, returnedAt, status</TD></TR></TABLE>>];
+reservations [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#55718a"><TR><TD BGCOLOR="#1b4565"><FONT COLOR="white"><B>reservations</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fa">_id, bookId, memberId,<BR ALIGN="LEFT"/>reservedAt, expiresAt, status</TD></TR></TABLE>>];
+{rank=same; books; members;}
+{rank=same; copies; reservations;}
+books -> copies [label=" 1:N\nbook._id "];
+books -> reservations [label=" 1:N\nbookId "];
+members -> reservations [label=" 1:N\nmemberId "];
+members -> loans [label=" 1:N\nmemberId "];
+copies -> loans [label=" 1:N\ncopyId "];
+}
