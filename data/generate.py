@@ -44,6 +44,8 @@ fiction = ["Beyond", "Letters from", "Shadows over", "Winter by", "Return to",
 authors = [{"name": fake.name()} for _ in range(320)]
 books = []
 for category, subjects in topics.items():
+    # Use recent editions for programming topics such as MongoDB and cloud computing.
+    first_year = 2012 if category == "Programming" else 1980
     for prefix in fiction if category == "Fiction" else prefixes:
         for subject in subjects.split("|"):
             n = len(books) + 1
@@ -51,7 +53,7 @@ for category, subjects in topics.items():
             books.append({
                 "_id": oid(1, n), "isbn": isbn(n), "title": prefix + " " + subject,
                 "authors": random.sample(authors, count), "category": category,
-                "publishedYear": random.randint(1980, 2024), "availableCopies": 0
+                "publishedYear": random.randint(first_year, 2024), "availableCopies": 0
             })
 
 members = []
