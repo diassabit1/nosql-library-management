@@ -75,5 +75,8 @@ db.loans.createIndex({ copyId: 1 }, {
 })
 db.reservations.createIndex({ bookId: 1, status: 1, reservedAt: 1 })
 db.reservations.createIndex({ memberId: 1, status: 1 })
+db.reservations.createIndex({ memberId: 1, bookId: 1 }, {
+  unique: true, partialFilterExpression: { status: "pending" }
+})
 db.reservations.createIndex({ status: 1, expiresAt: 1 })
 print("Created five collections and their indexes")
